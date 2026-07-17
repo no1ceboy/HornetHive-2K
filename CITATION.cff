@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use HornetHive-2K, please cite this dataset."
+title: "HornetHive-2K: A Real-World Hornet Detection Dataset for Honey Bee Hive Monitoring"
+type: dataset
+authors:
+  - family-names: Nguyen
+    given-names: Quang H.
+  - family-names: Dang
+    given-names: Minh T. T.
+  - family-names: Pham
+    given-names: Hoang H.
+  - family-names: Hai
+    given-names: Pham Van
+version: 1.0.0
+date-released: "2026-07-17"
+repository-code: "https://github.com/no1ceboy/HornetHive-2K"
+url: "https://github.com/no1ceboy/HornetHive-2K"
+license: CC-BY-4.0
+keywords:
+  - hornet detection
+  - honey bee hive monitoring
+  - object detection
+  - YOLO
+  - small object detection
+  - dataset
