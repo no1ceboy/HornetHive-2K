@@ -1,0 +1,1041 @@
+% !TEX program = lualatex
+
+
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{graphicx}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{iftex}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{placeins}
+\captionsetup[figure]{name=Fig.,labelfont=bf,font=small}
+\captionsetup[table]{font=small,skip=3pt}
+\captionsetup[subfigure]{font=small,skip=1pt}
+
+\usepackage{indentfirst} 
+\raggedbottom
+\widowpenalty=1000
+\clubpenalty=1000
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{indentfirst}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\setlength{\textfloatsep}{0.8em plus 0.2em minus 0.2em}
+\setlength{\floatsep}{0.8em plus 0.2em minus 0.2em}
+\setlength{\intextsep}{0.8em plus 0.2em minus 0.2em}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\usepackage[normalem]{ulem}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\definecolor{bblue}{HTML}{4A90E2}
+\definecolor{norange}{HTML}{D67A22}
+\definecolor{hgreen}{HTML}{3A9D68}
+\definecolor{lred}{HTML}{C64B45}
+\definecolor{nwdred}{HTML}{7A1C1C}
+\definecolor{totalred}{HTML}{5A1212}
+\definecolor{tagorange}{HTML}{F5A623}
+\definecolor{bgblue}{HTML}{F2F7FC}
+\definecolor{bgorange}{HTML}{FFF9F2}
+\definecolor{bggreen}{HTML}{F2FBF6}
+\definecolor{bgred}{HTML}{FFF5F5}
+\definecolor{bgcanvas}{HTML}{F8F9FA}
+\begin{document}
+
+
+\begin{center}
+
+{\LARGE\textbf{A Real-World Hornet Detection Dataset and YOLOv8-Based Benchmark for Honey Bee Hive Monitoring}}
+
+\vspace{0.8em}
+
+\textbf{Quang H. Nguyen\textsuperscript{a,\#,*}, Minh T. T. Dang\textsuperscript{a,\#,*}, Hoang H. Pham\textsuperscript{a,\#}, Pham Van Hai\textsuperscript{a,*}}
+
+\vspace{0.5em}
+
+\# Contributed Equally  
+
+* Corresponding Author  
+
+\textsuperscript{a}School of Information and Communication Technology,\\
+Hanoi University of Science and Technology,\\
+1 Dai Co Viet Road, Hanoi 100000, Vietnam
+
+\vspace{0.5em}
+
+Email: quangnh@soict.hust.edu.vn, haipv@soict.hust.edu.vn
+
+\end{center}
+
+
+\begin{center}
+\LARGE\textbf{Abstract}
+\end{center}
+
+
+	Timely detection of hornet attacks is an important requirement for honey bee hive monitoring because attacks can occur rapidly and cause severe colony losses. This study presents HornetHive-2K, a real-world image dataset containing 1,954 farm-captured images annotated with hornet bounding boxes, together with a YOLOv8-based benchmark for automatic hornet detection. Unlike clean or professionally captured insect images, HornetHive-2K reflects practical hive-monitoring conditions, including small moving hornets, motion blur, occlusion, and cluttered hive backgrounds. The dataset is organized using a video-independent split to reduce overlap of near-duplicate scene contexts between training, validation, and test sets. The benchmark evaluates plain and small-object-oriented YOLOv8 variants under these visual conditions. The results show that the improved YOLOv8n detector provides better recall-oriented detection while maintaining a compact model size, making it suitable for early-warning applications in resource-constrained beekeeping environments.
+
+\textbf{IEEEkeywords:} HornetHive-2K; hornet dataset; object detection benchmark; deep learning; small object detection; fast-moving object detection; YOLOv8; beekeeping monitoring
+
+\hypertarget{i.-introduction}{}
+
+\clearpage
+\pagestyle{plain}
+
+\begin{center}
+\LARGE\textbf{I. Introduction}
+\end{center}
+
+\vspace{1em}
+
+Beekeeping is one of the important sectors in agriculture. Today, beekeeping farm owners face major challenges in maintaining habitats that are close to nature, including in areas near primary forests. This is not only to ensure high-quality honey production but also to make an important contribution to crop pollination. In addition to producing honey, honey bees play a decisive role in the yield and quality of many crops, while enhancing biodiversity and maintaining ecological balance.
+
+However, the beekeeping industry faces a persistent problem: hornet attacks on honey bee hives. This occurs not only in areas near forests but also at household farms. The strong invasion of hornets poses significant challenges to beekeepers, who may suffer serious losses in both honey quantity and quality. The problem becomes more severe when considering the intensity of hornet attacks and their negative impacts \cite{ref1}. Previous studies have shown that a single hornet can attack (kill) 20 honey bees in just one minute, and a small team can wipe out an entire colony of 30,000 honey bees within 90 minutes \cite{ref2}. Together with other studies, these results highlight the severity of the problem and its impact on colony survival. Consequently, honey quality can quickly decrease, or in worse cases, the hive can be destroyed.
+
+One of the biggest challenges is the difficulty of detecting the presence of hornets at the hive in time. Beekeepers often cannot continuously observe and handle hornet attacks, which leads to delayed awareness of their presence. To address this challenge, an automatic hive-monitoring system is considered, in which camera images are analyzed by a YOLO-based object detector to recognize and localize hornets near hive entrances. The intended application is to support timely warning and response during hornet attacks.
+
+Real-world deployment is challenging because images captured from typical cameras often have low quality, and some are blurred. Meanwhile, many existing images of hornets attacking honey bees, or hornets alone, are professionally captured and thus have very high quality. If such images are used for training, the model may fail to generalize to real-world hive-monitoring conditions. To reduce this gap, HornetHive-2K was built from videos collected at multiple viewing angles in beekeeping farms, where hornets attack honey bees under natural imaging conditions.
+
+The main objective of this research is to develop a deep learning-based approach for automatic hornet detection and early warning in honey bee hive monitoring. The main contributions of this study are summarized as follows:
+
+\begin{itemize}
+    \item HornetHive-2K is introduced as a real-world hornet detection dataset collected from beekeeping environments and annotated with YOLO-format hornet bounding boxes. Different from clean, high-quality insect image collections, the dataset focuses on small moving hornets near active honey bee hives, making it suitable for developing and evaluating real-life monitoring systems.
+    \item A hive-monitoring formulation is presented from camera input to detector output and warning decision. This connects object detection results with the practical need for early hornet-attack alerts in beekeeping farms.
+    \item A YOLOv8-based benchmark is developed and analyzed for hornet detection. The study compares plain and small-object-oriented YOLOv8 variants across model scales, highlighting the trade-off between recall, localization accuracy, model compactness, and deployment suitability.
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section II reviews related works on hornet detection, insect monitoring datasets, and small and fast-moving object detection. Section III describes HornetHive-2K and the YOLOv8-based benchmark models. Section IV reports benchmark results and practical detection examples, and Section V concludes the paper and discusses future directions.
+
+
+\hypertarget{ii-related-works}{%
+\begin{center}
+\LARGE\textbf{II. Related Works}
+\end{center}
+}
+
+
+Before the emergence of deep learning, object recognition and detection were mainly addressed using handcrafted features and classical image processing pipelines. Representative approaches include the Viola--Jones detector~\cite{ref3,ref4}, the Histogram of Oriented Gradients (HOG) descriptor~\cite{ref18}, and Deformable Part-based Models (DPM)~\cite{ref19}. While these methods achieved reasonable performance under controlled conditions, they are typically sensitive to illumination changes, scale variation, occlusion, and motion blur, which limits their robustness in complex real-world environments.
+
+Since 2014, the rapid development of deep learning—particularly convolutional neural networks (CNNs)—has fundamentally transformed object detection. Among modern detectors, one-stage approaches such as the YOLO (You Only Look Once) family have gained widespread adoption due to their favorable trade-off between detection accuracy and real-time inference speed. Successive YOLO variants have continuously improved feature representation, multi-scale learning, and computational efficiency, enabling deployment in time-critical applications such as surveillance, autonomous systems, and agricultural monitoring. Earlier versions such as YOLOv4~\cite{ref24} and YOLOv7~\cite{ref25} introduced important improvements for real-time detection, while more recent developments such as YOLOv8 further extended this line with strong practical performance and flexible deployment capabilities~\cite{ref26,ref47}.
+
+
+\textbf{Small Object Detection.}
+Small object detection remains challenging because targets occupy only a few pixels and are often embedded in cluttered backgrounds. To address these issues, prior works have explored multi-scale feature fusion, pyramid-based representations, and attention mechanisms. Alqaysi et al.~\cite{ref5} proposed a YOLO-based framework for detecting small birds around wind farms under dynamic outdoor conditions. In remote sensing scenarios, Wu et al.~\cite{ref6} and Yi et al.~\cite{ref7} introduced YOLO-based improvements to enhance small target detection in dense and visually ambiguous scenes, while Pham et al.~\cite{ref13} proposed a one-stage detector specifically designed for small objects under complex backgrounds. Nevertheless, detection performance still degrades when objects are extremely small, visually similar to background textures, or partially occluded. Recent studies indicate that attention-based feature enhancement can further improve discriminative feature learning for small objects in complex scenes~\cite{ref29}. In addition, refined feature pyramid designs, multi-scale aggregation strategies, and recent small-object detection surveys have been widely explored to better handle scale variation while preserving high-resolution spatial cues~\cite{ref28,ref36,ref37,ref45,ref46}.
+
+\textbf{Fast-Moving Object Detection.}
+Detecting fast-moving objects is another closely related research direction, as rapid motion often introduces motion blur, scale variation, and temporal inconsistency, which significantly degrades detection accuracy. Hiemann et al.~\cite{ref14} demonstrated that appropriate augmentation and multi-scale processing can improve robustness for detecting small, fast-moving objects in videos. More recent video-based detection studies incorporate motion-aware modeling and temporal feature fusion to stabilize predictions across frames and reduce missed detections~\cite{ref30,ref31}. However, these approaches often increase computational cost due to multi-frame processing and additional temporal modules, making real-time deployment on edge devices challenging.
+
+\textbf{Detection in Apiculture and Agriculture.}
+In agriculture and apiculture, deep learning-based detection has been increasingly applied to pest monitoring, crop inspection, and insect recognition in practical environments~\cite{ref35,ref38,ref39,ref40,ref43,ref44}. Camera-based insect monitoring has also been explored using large field-image and camera-trap datasets, showing the practical value of object detection for small insects under natural backgrounds~\cite{ref48}. In the context of bee monitoring, Ryu et al.~\cite{ref15} combined YOLOv4 with DeepSORT to detect and track honey bees at hive entrances, addressing occlusion caused by overlapping individuals. Nasir et al.~\cite{ref49} proposed a smart-apiculture framework for recognizing invasive \emph{Vespa} hornets using infrared imagery and 3D trajectory information, which is related to hornet monitoring but differs from RGB image-based bounding-box detection. Recent beehive-monitoring studies and reviews also show the increasing use of computer vision for continuous hive observation and decision support~\cite{ref41,ref42}. Nevertheless, most existing studies focus on monitoring bee activities rather than identifying external predators or threats. Research specifically targeting hornet attack detection on honey bee hives remains limited, and available approaches often rely on controlled settings or high-quality images that may not reflect realistic beekeeping conditions.
+
+\textbf{Recent Advances and Research Gap.}
+Recent studies have shown that the detection of small and fast-moving objects can be improved through multi-scale feature fusion, attention-based feature refinement, temporal feature aggregation, and lightweight network design~\cite{ref21,ref23,ref27,ref28,ref29}. Despite these advances, reliably detecting dense, small, and rapidly moving targets in real time under motion blur, occlusion, and low image quality remains an open problem~\cite{ref30,ref31}. In particular, practical real-world solutions for hornet attack detection on honey bee hives are still scarce. Motivated by these limitations, the present study adapts the small-object-oriented YOLOv8 method in~\cite{ref20} and trains it on real-world beekeeping data to identify hornet attacks and support timely warnings for beekeepers.
+
+
+\hypertarget{iii-dataset-methodology}{%
+\begin{center}
+\Large\textbf{III. Hornet Dataset and Benchmark Methodology}
+\end{center}
+}
+
+
+\hypertarget{iii-1-data}{%
+\subsection{III.1. Data}\label{sec:data}}
+
+HornetHive-2K was collected from honey bee farms as well as from households engaged in beekeeping activities. It consists of 1,954 images capturing hornets attacking domesticated honey bees during daytime conditions. The data were collected between October and November 2023 at honey bee farms located in Nghe An Province, Vietnam. All images were captured using smartphone cameras. Each collected image was carefully annotated, ensuring that all hornets present in the image were labeled with rectangular bounding boxes, as illustrated in Fig.~\ref{fig:dataset_examples}.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.42\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Ảnh/media/image1.png}
+        \caption{Original image of hornets}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.42\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Ảnh/media/image2.png}
+        \caption{Annotated image of hornets}
+    \end{subfigure}
+    \caption{Examples of hornet attack images and corresponding annotations.}
+    \label{fig:dataset_examples}
+\end{figure}
+
+In addition to standard attack scenes, HornetHive-2K contains several challenging visual conditions that reflect real hive-monitoring environments. As illustrated in Fig.~\ref{fig:dataset_challenges}, hornets may appear at very small scales, become blurred because of rapid motion, or blend into cluttered natural backgrounds. These characteristics make the task different from detecting hornets in clean, high-quality photographs and motivate the use of a detector that is robust to small and fast-moving objects. Therefore, the dataset is designed for the practical setting in which a monitoring camera must detect small moving hornets near active hives rather than in controlled image-capture conditions.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{Ảnh/media/small_paper.jpg}
+        \caption{Small hornet}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{Ảnh/media/blurred_paper.jpg}
+        \caption{Motion blur}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{Ảnh/media/background_paper.jpg}
+        \caption{Cluttered background}
+    \end{subfigure}
+    \caption{Representative challenging samples in HornetHive-2K. These examples show small targets, motion blur, and cluttered hive backgrounds.}
+    \label{fig:dataset_challenges}
+\end{figure}
+
+HornetHive-2K was divided into training, validation, and test sets at the video-group level. Since the images were extracted from videos, frames with the same manually identified source segment were kept in the same split to reduce near-duplicate background overlap across training and evaluation. The released files retain a standard YOLO folder structure for compatibility with existing training scripts, while each image and label filename is prefixed with its video-group identifier. The resulting split is summarized in Table~\ref{tab:dataset_stats}.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Dataset split statistics of HornetHive-2K}
+    \label{tab:dataset_stats}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Statistics} & \textbf{Training set} & \textbf{Validation set} & \textbf{Test set} & \textbf{Total} \\
+        \midrule
+        Video groups & 16 & 3 & 5 & 24 \\
+        Images & 1560 & 201 & 193 & 1954 \\
+        Ratio    & 79.8\% & 10.3\% & 9.9\% & 100\% \\
+        Hornet instances & 2463 & 435 & 334 & 3232 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:dataset_stats} shows that the training split contains 1,560 images from 16 video groups, corresponding to 79.8\% of the full dataset. The validation split contains 201 images from three video groups, and the test split contains 193 images from five video groups. This approximately 80/10/10 partition keeps related frames within a single split while maintaining a standard train/validation/test organization for model development and final evaluation. This split strategy is important because hornet instances are small, visually variable, and often affected by blur or background clutter, while adjacent video frames may share similar hive backgrounds.
+
+\indent To further verify the small-object nature of HornetHive-2K, an annotation-level statistical analysis was conducted using all YOLO bounding boxes in the dataset. The analysis includes 3,232 hornet instances across 1,954 images. For each annotation, the normalized bounding-box area was computed as $w\times h$, where $w$ and $h$ are the YOLO-format normalized box width and height. The resulting statistics and object-size distribution are summarized in Table~\ref{tab:annotation_stats}.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Annotation-level small-object statistics of HornetHive-2K. Bounding-box area is reported as a percentage of the full image area.}
+    \label{tab:annotation_stats}
+    \small
+    \begin{tabular}{lc}
+        \toprule
+        \textbf{Metric} & \textbf{Value} \\
+        \midrule
+        Total images & 1,954 \\
+        Total hornet instances & 3,232 \\
+        Mean hornet instances per image & 1.65 \\
+        Maximum hornet instances in one image & 14 \\
+        Median bounding-box area & 0.249\% of image area \\
+        Mean bounding-box area & 0.404\% of image area \\
+        Bounding boxes below 1\% of image area & 91.5\% \\
+        Bounding boxes below 0.5\% of image area & 77.5\% \\
+        Median box width at $640\times640$ input & 41.6 pixels \\
+        Median box height at $640\times640$ input & 24.0 pixels \\
+        Area below $32\times32$ pixels at $640\times640$ input & 50.3\% \\
+        \bottomrule
+    \end{tabular}
+    \vspace{-0.6em}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \vspace{-1.0em}
+    \includegraphics[width=0.56\textwidth]{Ảnh/media/hornethive_object_area_distribution_paper.png}
+    \vspace{-0.6em}
+    \caption{Distribution of hornet bounding-box areas in HornetHive-2K. The red line marks the median bounding-box area, while the dashed line indicates 1\% of the full image area.}
+    \label{fig:object_area_distribution}
+    \vspace{-0.6em}
+\end{figure}
+
+\indent The statistics in Table~\ref{tab:annotation_stats} and Fig.~\ref{fig:object_area_distribution} confirm that hornet detection in HornetHive-2K is a small-object detection problem. The median hornet box occupies only 0.249\% of the full image area, and 91.5\% of all annotated hornet instances occupy less than 1\% of the image. When images are resized to the $640\times640$ input resolution used for training, the median hornet box is approximately 41.6 pixels wide and 24.0 pixels high. In terms of area, 50.3\% of boxes are smaller than 1,024 pixels, which is equivalent to the area of a $32\times32$ box at the training resolution. These results quantitatively support the visual examples in Fig.~\ref{fig:dataset_challenges} and motivate the use of high-resolution feature branches and localization strategies designed for small targets.
+
+
+\hypertarget{iii-2-yolov8-benchmark-models}{%
+\subsection{III.2. YOLOv8-Based Benchmark Models for Hornet Detection}\label{sec:yolov8_benchmark}}
+
+
+
+\hypertarget{iii.2.1.-system-overview}{%
+\subsubsection{\texorpdfstring{\textbf{III.2.1. Overall hive-monitoring system overview}
+}{III.2.1. Overall hive-monitoring system overview }}\label{iii.2.1.-system-overview}}
+
+\indent For agricultural deployment, the proposed detector is considered as one component of a complete hive-monitoring pipeline. A camera installed near the hive entrance captures an image frame at time $t$, denoted as $I_t \in \mathbb{R}^{H\times W\times 3}$. The frame is resized and normalized before being passed to a detector $f_{\theta}(\cdot)$ parameterized by model weights $\theta$. The detector returns a set of hornet candidates
+\begin{equation}
+\label{eq:detector_output}
+Y_t=f_{\theta}(I_t)=\{(b_i,s_i,c_i)\}_{i=1}^{N_t},
+\end{equation}
+where $b_i=(x_i,y_i,w_i,h_i)$ is the predicted bounding box, $s_i\in[0,1]$ is the confidence score, $c_i$ is the predicted class label, and $N_t$ is the number of predicted objects in frame $I_t$.
+
+\indent In a practical warning system, predictions are converted into an alert decision using a confidence threshold $\tau$. The detected hornet set is
+\begin{equation}
+\label{eq:detected_hornet_set}
+D_t=\{(b_i,s_i): c_i=\mathrm{hornet},\ s_i\geq \tau\},
+\end{equation}
+and the binary alert output can be written as
+\begin{equation}
+\label{eq:alert_decision}
+a_t=
+\begin{cases}
+1, & |D_t|>0,\\
+0, & |D_t|=0.
+\end{cases}
+\end{equation}
+Here, $a_t=1$ indicates that at least one hornet is detected and an early-warning action can be triggered for the beekeeper. This formulation clarifies the application-domain role of the model: the detector does not only produce bounding boxes, but also provides structured visual evidence that can support real-time hive protection decisions.
+
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily,
+    >=Stealth,
+    thick,
+    base/.style={draw=black, thick, align=center, rounded corners=5pt, minimum height=1.3cm},
+    purpleBlk/.style={base, fill=blue!8, text width=2.8cm},
+    cameraBlk/.style={base, fill=blue!8, text width=3.6cm},
+    greenBlk/.style={base, fill=green!8, text width=3.6cm},
+    detectorBlk/.style={base, fill=green!8, text width=3.8cm},
+    redBlk/.style={base, fill=red!8, text width=3.6cm},
+    outBlk/.style={base, fill=red!8, text width=3.8cm},
+    diamondBlk/.style={draw=black, thick, diamond, aspect=1.8, fill=orange!10, align=center, text width=2.3cm, inner sep=0pt}
+]
+
+\node (scene) [purpleBlk] {Beehive scene\\(hornet attack area)};
+\node (camera) [cameraBlk, right=0.8cm of scene] {Camera / edge device\\frame $c_t$ \\ $c_t \in \mathbb{R}^{H \times W \times 3}$};
+\node (preprocess) [greenBlk, right=0.8cm of camera] {Preprocessing\\resize and normalize\\$I_t \in \mathbb{R}^{640 \times 640 \times 3}$};
+\node (detector) [detectorBlk, right=0.8cm of preprocess] {YOLOv8-based detector\\$Y_t = f_\theta(I_t)$};
+\node (outputs) [outBlk, below=1.8cm of detector] {Detection outputs\\$Y_t = \{(b_i, s_i, c_i)\}_{i=1}^{N_t}$};
+\node (hornet) [diamondBlk, left=1.0cm of outputs] {Hornet?\\$c_i = \mathrm{hornet}$\\$s_i \geq \tau$};
+\node (output) [redBlk, left=1.0cm of hornet] {Monitoring output\\bbox visualization\\alert $a_t$};
+
+\draw [->] (scene) -- (camera);
+\draw [->] (camera) -- (preprocess);
+\draw [->] (preprocess) -- (detector);
+\draw [->] (detector) -- (outputs);
+\draw [->] (outputs) -- (hornet);
+\draw [->] (hornet) -- node[midway, above, font=\small\sffamily] {yes} (output);
+\draw [->] (hornet.north) -- ($(hornet.north)+(0,0.4)$) -| (camera.south)
+    node[midway, below, yshift=-0.1cm, font=\small\sffamily, fill=white, inner sep=1pt] {frame-by-frame loop / continue monitoring};
+
+\end{tikzpicture}%
+}
+\caption{Overall workflow of the proposed honey bee hive monitoring system. A camera captures hive images, which are preprocessed and passed to the YOLOv8-based hornet detector. The detector outputs bounding boxes, confidence scores, and class labels. A threshold-based decision rule converts hornet detections into visual evidence and an alert signal for practical beekeeping monitoring.}
+\label{fig:system_overview}
+\end{figure}
+\FloatBarrier
+
+
+\hypertarget{iii.2.2.-design-overview}{%
+\subsubsection{\texorpdfstring{\textbf{III.2.2. Benchmark design overview}
+}{III.2.2. Benchmark design overview }}\label{iii.2.2.-design-overview}}
+
+\indent Based on the characteristics of the hornet detection task, two model configurations are considered: a plain YOLOv8 detector as the baseline and an improved YOLOv8-based detector as the main architecture. The baseline model is used for comparison, whereas the architecture described in this subsection is the improved detector adopted from the small-object-oriented YOLOv8 framework in~\cite{ref20} and adapted to HornetHive-2K. This design choice is motivated by the visual properties of the collected images, in which hornets often appear at small scales, move rapidly near hive entrances, and are frequently affected by motion blur, partial occlusion, and cluttered natural backgrounds.
+
+\indent Under these conditions, a detector that relies only on standard prediction scales may not preserve sufficient fine-grained spatial details for robust recognition and localization. For this reason, the model architecture emphasizes higher-resolution feature propagation, stronger multi-scale fusion, and a more stable localization objective for small bounding boxes. The overall structure of the improved detector is presented in Fig.~\ref{fig:improved_architecture}.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.88\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily,
+    >=Stealth,
+    thick,
+    arrow/.style={->, draw=black, thick},
+    block/.style={rectangle, draw=black, thick, rounded corners=5pt, text width=4.4cm, minimum height=1.1cm, align=center, fill=white, font=\small\sffamily},
+    backbone_blk/.style={block, fill=blue!10},
+    neck_blk/.style={block, fill=orange!10},
+    head_blk/.style={block, fill=green!10},
+    loss_blk/.style={block, fill=red!10},
+    tag_blk/.style={rectangle, draw=black, thick, rounded corners=3pt, fill=orange!25, font=\tiny\bfseries, minimum width=0.6cm, minimum height=0.4cm, align=center}
+]
+
+\node (title) [align=center, font=\Large\bfseries] {Modified YOLOv8 Architecture --- Small Object Detection};
+
+% --- BACKBONE ---
+\node (input) [below=0.6cm of title, block, fill=white, text width=3.5cm] {
+    \textbf{Input Image}\\$640 \times 640 \times 3$
+};
+
+\node (stem) [below=1.5cm of input, backbone_blk] {\textbf{Conv-BN-SiLU (stem)}\\$320 \times 320 \times 32$};
+\node (c2f3) [below=0.6cm of stem, backbone_blk] {\textbf{C2f $\times$3 (stride 2)}\\$160 \times 160 \times 64$};
+\node (c2f6) [below=0.6cm of c2f3, backbone_blk] {\textbf{C2f $\times$6 (stride 2)}\\$80 \times 80 \times 128$};
+\node (c2f9) [below=0.6cm of c2f6, backbone_blk] {\textbf{C2f $\times$9 (stride 2)}\\$40 \times 40 \times 256$};
+\node (sppf) [below=0.6cm of c2f9, backbone_blk] {\textbf{SPPF (stride 2)}\\$20 \times 20 \times 512$};
+
+\node (p2) [right=0.3cm of c2f3, tag_blk] {P2};
+\node (p3) [right=0.3cm of c2f6, tag_blk] {P3};
+\node (p4) [right=0.3cm of c2f9, tag_blk] {P4};
+\node (p5) [right=0.3cm of sppf, tag_blk] {P5};
+
+\coordinate (bk_ceiling) at ($(stem.north) + (0, 0.8)$);
+\begin{scope}[on background layer]
+    \node (bk_box) [draw=black, thick, fill=blue!2, dashed, rounded corners=8pt, fit=(bk_ceiling) (stem) (sppf) (p2) (p5), inner xsep=0.6cm, inner ysep=0.35cm] {};
+    \node [anchor=north west, font=\small\bfseries, xshift=0.3cm, yshift=-0.25cm] at (bk_box.north west) {BACKBONE (Conv-BN-SiLU / C2f / SPPF)};
+\end{scope}
+
+% --- NECK ---
+\coordinate (neck_row1) at ($(sppf.south) + (0, -3.2)$);
+
+\node (concat_p4) [neck_blk, anchor=east, xshift=-0.3cm] at (neck_row1) {\textbf{Concat(P4) + Sandwich}\\$40 \times 40 \times 256 \rightarrow \text{P4}'$};
+\node (upsample_p4) [neck_blk, anchor=west, xshift=0.3cm] at (neck_row1) {\textbf{Upsample P4'}\\$80 \times 80 \times 128$};
+
+\node (upsample_p5) [neck_blk, left=0.6cm of concat_p4] {\textbf{Upsample P5}\\$40 \times 40 \times 256$};
+\node (concat_p3) [neck_blk, right=0.6cm of upsample_p4] {\textbf{Concat(P3) + Sandwich}\\$80 \times 80 \times 128 \rightarrow \text{P3}'$};
+
+\node (downsample_p2) [neck_blk, below=1.5cm of concat_p4] {\textbf{Downsample + Concat}\\$160 \times 160 \times 64 \rightarrow \text{P2}'$};
+\node (downsample_p3) [neck_blk, below=1.5cm of upsample_p4] {\textbf{Downsample + Concat}\\$80 \times 80 \times 128 \rightarrow \text{P3}''$};
+
+\coordinate (nk_ceiling) at ($(concat_p4.north) + (0, 0.8)$);
+\begin{scope}[on background layer]
+    \node (nk_box) [draw=black, thick, fill=orange!2, dashed, rounded corners=8pt, fit=(nk_ceiling) (upsample_p5) (concat_p3) (downsample_p2) (downsample_p3), inner xsep=0.6cm, inner ysep=0.35cm] {};
+    \node [anchor=north west, font=\small\bfseries, xshift=0.3cm, yshift=-0.25cm] at (nk_box.north west) {NECK (PANet-style Feature Pyramid --- Upsample + Concat + Sandwich modules)};
+    \node [anchor=south west, text=gray, font=\scriptsize\itshape, xshift=0.4cm, yshift=0.9cm] at (nk_box.west) {$\downarrow$ top-down};
+    \node [anchor=north, text=gray, font=\scriptsize\itshape, yshift=-0.15cm] at ($(downsample_p2.south)!0.5!(downsample_p3.south)$) {bottom-up path};
+    \node [anchor=south east, text=gray, font=\scriptsize\itshape, xshift=-0.4cm, yshift=0.9cm] at (nk_box.east) {$\searrow$ multi-scale fusion};
+\end{scope}
+
+% --- DETECTION HEAD ---
+\node (p2_head) [below=2.6cm of downsample_p2, head_blk] {\textbf{P2 Branch}\\$160 \times 160$ --- tiny objects};
+\node (p3_head) [below=2.6cm of downsample_p3, head_blk] {\textbf{P3 Branch}\\$80 \times 80$ --- small objects};
+
+\node (p5_head) [right=0.6cm of p3_head, block, fill=gray!10, draw=black!30, text=gray!50] {\textbf{P5 Branch}\\$20 \times 20$ --- large objects};
+\draw [red!70, ultra thick] (p5_head.north west) -- (p5_head.south east);
+\draw [red!70, ultra thick] (p5_head.south west) -- (p5_head.north east);
+\node (removed_lbl) [below=0.05cm of p5_head, text=red!80!black, font=\scriptsize\bfseries] {REMOVED};
+
+\coordinate (hd_ceiling) at ($(p2_head.north) + (0, 0.8)$);
+\begin{scope}[on background layer]
+    \node (hd_box) [draw=black, thick, fill=green!2, rounded corners=8pt, fit=(hd_ceiling) (p2_head) (p5_head) (removed_lbl), inner xsep=0.6cm, inner ysep=0.35cm] {};
+    \node [anchor=north, font=\small\bfseries, yshift=-0.25cm] at (hd_box.north) {Detection Head};
+\end{scope}
+
+% --- LOSS FUNCTIONS ---
+\coordinate (loss_row) at ($(sppf.south |- hd_box.south) + (0, -3.2)$);
+
+\node (loc_loss) [loss_blk] at (loss_row) {\textbf{Localization Loss}\\ \footnotesize CIoU / GIoU \\ \tiny bounding box regression};
+\node (plus1) [left=0.5cm of loc_loss, font=\large\bfseries] {+};
+\node (cls_loss) [left=0.5cm of plus1, loss_blk] {\textbf{Classification Loss}\\ \footnotesize Binary Cross-Entropy \\ \tiny per class, per anchor};
+\node (plus2) [right=0.5cm of loc_loss, font=\large\bfseries] {+};
+\node (nwd_loss) [right=0.5cm of plus2, loss_blk, fill=red!15] {\textbf{NWD Loss}\\ \footnotesize Normalized Wasserstein Dist. \\ \tiny sensitive to small-object shifts};
+
+\coordinate (ls_ceiling) at ($(cls_loss.north) + (0, 0.8)$);
+\begin{scope}[on background layer]
+    \node (ls_box) [draw=black, thick, fill=red!2, dashed, rounded corners=8pt, fit=(ls_ceiling) (cls_loss) (nwd_loss), inner xsep=0.6cm, inner ysep=0.35cm] {};
+    \node [anchor=north, font=\small\bfseries, yshift=-0.25cm] at (ls_box.north) {Loss Functions};
+\end{scope}
+
+% --- TOTAL LOSS ---
+\node (total_loss) [block, fill=red!30, text width=9.5cm, minimum height=1.1cm] at ($(sppf.south |- ls_box.south) + (0, -1.5)$) {
+    \textbf{Total Loss} $= \lambda_1 L_{\text{cls}} + \lambda_2 L_{\text{loc}} + \lambda_3 L_{\text{NWD}}$\\
+    \footnotesize weighted sum --- jointly optimized
+};
+
+% --- ARROWS & CONNECTIONS ---
+\draw [arrow] (input) -- (stem);
+\draw [arrow] (stem) -- (c2f3);
+\draw [arrow] (c2f3) -- (c2f6);
+\draw [arrow] (c2f6) -- (c2f9); % FIXED: Connected to c2f9 first
+\draw [arrow] (c2f9) -- (sppf); % FIXED: Connected c2f9 to sppf
+
+% Main Spine Connectors with clean side-anchored text tags
+\draw [arrow, line width=1.2pt] (sppf.south |- bk_box.south) -- (sppf.south |- nk_box.north)
+    node[midway, anchor=west, xshift=0.15cm, font=\scriptsize\bfseries, text=black!80] {P2 / P3 / P4 / P5};
+
+\draw [arrow] (upsample_p5) -- (concat_p4);
+\draw [arrow] (concat_p4) -- (upsample_p4);
+\draw [arrow] (upsample_p4) -- (concat_p3);
+\draw [arrow] (concat_p4) -- (downsample_p2);
+\draw [arrow] (downsample_p2) -- (downsample_p3);
+\draw [arrow, dashed] (concat_p3.south) -- (downsample_p3.north east);
+
+\draw [arrow] (downsample_p2.south) -- (p2_head.north);
+\draw [arrow] (downsample_p3.south) -- (p3_head.north);
+
+% Main Spine Connector 2
+\draw [arrow, line width=1.2pt] (sppf.south |- hd_box.south) -- (sppf.south |- ls_box.north)
+    node[midway, anchor=west, xshift=0.15cm, font=\scriptsize\itshape] {Detection output (P2 + P3 only)};
+
+\draw [arrow] (cls_loss.south) -- ($(total_loss.north west)!0.25!(total_loss.north east)$);
+\draw [arrow] (loc_loss.south) -- (total_loss.north);
+\draw [arrow] (nwd_loss.south) -- ($(total_loss.north west)!0.75!(total_loss.north east)$);
+
+\end{tikzpicture}
+}%
+\caption{Overall architecture of the improved YOLOv8-based detector used for hornet detection. The architecture emphasizes high-resolution P2/P3 prediction branches, sandwich-style feature fusion, removal of the large-object-oriented P5 head, and an NWD-enhanced loss for small-object localization.}
+\label{fig:improved_architecture}
+\end{figure}
+
+
+\hypertarget{iii.2.2.-overall-improved-architecture}{%
+\subsubsection{\texorpdfstring{\textbf{III.2.3. Improved YOLOv8 benchmark architecture}
+}{III.2.3. Improved YOLOv8 benchmark architecture }}\label{iii.2.2.-overall-improved-architecture}}
+
+\indent The detector follows the general YOLOv8 paradigm of feature extraction, multi-scale feature aggregation, and dense prediction, but it is reorganized to place greater emphasis on small-object representation. Starting from the input image, the network extracts hierarchical features and propagates them through a modified fusion path that strengthens shallow, high-resolution information while still preserving deeper semantic cues. Compared with a plain YOLOv8 detector, the improved architecture reallocates model capacity toward feature levels that are more relevant for hornet-sized targets.
+
+\indent In practical terms, the architecture is designed so that early-stage spatial information is not excessively weakened before the final prediction stage. This is particularly important in HornetHive-2K because hornets often occupy only a limited number of pixels and may appear close to hive structures, shadows, or other visually confusing textures. As a result, the detector benefits from a design that reinforces detailed boundary cues and short-range texture patterns while maintaining enough semantic context to separate hornets from the surrounding background.
+
+\indent The improved architecture shown in Fig.~\ref{fig:improved_architecture} is therefore organized around two main ideas. First, it introduces structural changes in the prediction pathway so that lower-level, finer-resolution features play a more direct role in detection. Second, it refines the fusion process between shallow and deep features to improve the descriptive power of multi-scale representations. These changes make the detector better aligned with the visual characteristics of hornet attack scenes collected in real beekeeping environments.
+
+
+\hypertarget{iii.2.3.-structural-modifications}{%
+\subsubsection{\texorpdfstring{\textbf{III.2.4. Structural modifications for small-object detection}
+}{III.2.4. Structural modifications for small-object detection }}\label{iii.2.3.-structural-modifications}}
+
+\indent The most important architectural modifications are concentrated in the prediction scales and the feature-fusion path. Since hornets in HornetHive-2K are predominantly small, the improved detector introduces an additional P2 detection branch to exploit shallower and higher-resolution feature maps. Compared with deeper levels, the P2 representation preserves more local structure and edge information, which helps the detector recognize small hornet instances that might otherwise be weakened or lost after repeated downsampling. This modification is especially useful when hornets appear far from the camera or occupy only a small region near the hive entrance.
+
+\indent In addition to the new P2 branch, the detector adopts a sandwich-style feature fusion module. In this module, a shallow high-resolution feature map is first combined with a deeper semantic feature map, and the fused output is then refined again with shallow spatial information. This shallow--deep--shallow aggregation strategy allows the detector to retain detailed localization cues while enriching the representation with stronger semantic information. For hornet detection, such a fusion strategy is beneficial because the target object is small, fast moving, and often surrounded by visually complex natural patterns such as wood texture, foliage, bee clusters, and changing outdoor illumination.
+
+\indent A further modification is the removal of the P5 detection branch from the final prediction stage. Although deep features are still useful during feature aggregation, a dedicated P5 detection output is less important for this task because the corresponding feature map has relatively low spatial resolution and is more suitable for larger objects. In the hornet detection setting, retaining a strong focus on higher-resolution prediction levels is more effective than allocating part of the model to large-object-oriented output branches. Removing the P5 detection branch therefore reduces unnecessary complexity and allows the network to concentrate more strongly on the scales that matter most for hornet instances.
+
+\indent The reference architecture in~\cite{ref20} also includes the CBAM attention module~\cite{ref23}. However, this module is not retained in the final architecture. Preliminary experiments on HornetHive-2K indicated that CBAM did not provide stable improvements in detection quality, while it added extra architectural complexity. For this reason, the final detector in Fig.~\ref{fig:improved_architecture} keeps the structural changes that directly support small-object representation, but omits the CBAM component.
+
+
+\hypertarget{iii.2.4.-nwd-localization}{%
+\subsubsection{\texorpdfstring{\textbf{III.2.5. Localization enhancement with NWD}
+}{III.2.5. Localization enhancement with NWD }}\label{iii.2.4.-nwd-localization}}
+
+\indent In addition to the structural modifications, the detector incorporates the Normalized Gaussian Wasserstein Distance (NWD) into the localization objective to improve bounding-box regression for small targets~\cite{ref12}. For tiny objects, even a slight coordinate deviation can cause a large drop in overlap-based metrics such as IoU, making the training process sensitive and unstable. This issue becomes particularly serious in hornet detection because the target boxes are often small and narrow, so minor shifts in the predicted position can produce a disproportionately large localization error.
+
+\indent NWD addresses this problem by modeling each bounding box as a Gaussian distribution and measuring similarity through Wasserstein distance rather than relying only on overlap geometry. This formulation is more tolerant to small positional changes and better reflects the similarity between two small boxes that are close in location and scale. As a result, the regression objective becomes more stable and more suitable for learning small-object localization in complex field scenes.
+
+For a bounding box $R=(c_x,c_y,w,h)$, NWD models it as a 2D Gaussian distribution with mean
+\begin{equation}
+\label{eq:nwd_mean}
+\mu=
+\begin{bmatrix}
+c_x\\
+c_y
+\end{bmatrix}
+\end{equation}
+and covariance
+\begin{equation}
+\label{eq:nwd_covariance}
+\Sigma=
+\begin{bmatrix}
+\frac{w^2}{4} & 0\\
+0 & \frac{h^2}{4}
+\end{bmatrix}.
+\end{equation}
+
+Given two bounding boxes modeled as Gaussian distributions $N_a$ and $N_b$, the normalized similarity is defined as~\cite{ref12}
+\begin{equation}
+\label{eq:nwd_similarity}
+\mathrm{NWD}(N_a,N_b)=\exp\left(-\frac{\sqrt{W_2^2(N_a,N_b)}}{C}\right),
+\end{equation}
+where $W_2^2(N_a,N_b)$ denotes the squared 2nd-order Wasserstein distance between the two Gaussian distributions, and $C$ is a normalization constant. In the present study, incorporating NWD helps the detector learn a more robust localization behavior for small hornet instances, especially in cases where target boundaries are ambiguous because of motion blur or low image quality.
+
+
+\hypertarget{iii.2.5.-model-configuration}{%
+\subsubsection{\texorpdfstring{\textbf{III.2.6. Benchmark configuration and training strategy}
+}{III.2.6. Benchmark configuration and training strategy }}\label{iii.2.5.-model-configuration}}
+
+\indent To evaluate the behavior of the improved architecture across different capacity levels, the standard YOLOv8 model family is considered, including YOLOv8n, YOLOv8s, YOLOv8m, YOLOv8l, and YOLOv8x. These variants share the same overall design philosophy but differ in model depth and width, which leads to different trade-offs between computational cost and detection accuracy. Most ablation experiments were first conducted using YOLOv8n in order to analyze the effect of each modification under a controlled and efficient setting. After the most suitable configuration had been identified, the comparison between plain and improved models was extended to larger YOLOv8 variants.
+
+\indent The input image size also affects the balance between speed and accuracy. Smaller resolutions reduce computation but may discard important details for tiny hornet instances, whereas very large resolutions improve visual detail at the cost of slower inference. The input resolution was set to $640\times640$, which provides a practical balance between spatial detail and computational efficiency for field deployment. This resolution is sufficiently large to preserve the appearance of small hornets while remaining compatible with real-time or near-real-time detection scenarios.
+
+\indent The training and evaluation experiments were conducted in a Kaggle notebook environment using an NVIDIA Tesla T4 GPU. The main training configuration is summarized in Table~\ref{tab:training_config}. All models used an input size of $640\times640$, deterministic training, and a fixed random seed of 42. The initial training stage used 200 epochs with an initial learning rate of 0.003, while the hard-sample fine-tuning stage used 30 epochs with an initial learning rate of 0.001. The optimizer was selected automatically by the Ultralytics training framework. Data augmentation included horizontal flipping, color perturbation, translation, scaling, and mosaic augmentation. MixUp and copy-paste augmentation were disabled in the final training configuration.
+
+\begin{table}[!htbp]
+\centering
+\caption{Training and evaluation configuration used in the Kaggle experiments.}
+\label{tab:training_config}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Setting} \\
+\midrule
+Training environment & Kaggle notebook with NVIDIA Tesla T4 GPU \\
+Framework & Ultralytics YOLO with PyTorch; SAHI used for sliced inference evaluation \\
+Input image size & $640\times640$ \\
+Batch size & 16 \\
+Random seed & 42, deterministic training enabled \\
+Initial training & 200 epochs, initial learning rate 0.003 \\
+Fine-tuning & 30 epochs, initial learning rate 0.001 \\
+Optimizer & Automatic optimizer selection in Ultralytics YOLO \\
+Augmentation & Horizontal flip 0.5, vertical flip 0.0, HSV saturation 0.35, HSV value 0.20, translation 0.03, scale 0.10, mosaic 0.10 \\
+Disabled augmentations & MixUp 0.0 and copy-paste 0.0 in the final configuration \\
+Hard-sample mining & Confidence threshold 0.5, IoU matching threshold 0.5, hardest 15\% of training images selected and repeated 3 times \\
+SAHI evaluation & Slice size $512\times512$, overlap ratio 0.2, confidence threshold 0.5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\indent In addition to the initial training stage, a fine-tuning procedure was performed to further improve model performance. After a trained model was obtained, inference was run on the training and validation sets to identify false detections and missed hornet instances. These difficult samples were then collected and reused in subsequent fine-tuning cycles so that the detector could focus more strongly on hard cases. The procedure was repeated until no clear improvement was observed on the validation set. After training was completed, both the baseline and improved models were evaluated on the test set in order to measure the effect of the architectural modifications on hornet detection performance.
+\hypertarget{iii.-results-and-discussions}{%
+\begin{center}
+\LARGE\textbf{IV. Benchmark Results and Discussion}
+\end{center}
+}
+
+
+
+
+
+\hypertarget{iv.1.-benchmark-results}{%
+\subsection{IV.1. Benchmark Results}\label{iv.1.-benchmark-results}}
+
+The YOLOv8-based hornet detectors are evaluated using Precision, Recall, mAP50, mAP75, and mAP50--95, which are standard metrics for object detection benchmarks~\cite{ref4,ref34}. Table~\ref{tab:model_comparison} compares plain YOLOv8 models with the proposed improved variants across five model scales. The purpose of this benchmark is to determine whether the improved design is beneficial for real-world hornet detection and to identify which model scale is most suitable for practical hive monitoring.
+
+\begin{table}[!htbp]
+\centering
+\caption{Performance comparison between plain YOLOv8 models and the proposed improved models across different scales. The better result within each model-size pair is highlighted in bold.}
+\label{tab:model_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model size} & \textbf{Version} & \textbf{Precision} & \textbf{Recall} & \textbf{mAP50} & \textbf{mAP75} & \textbf{mAP50-95} \\
+\midrule
+YOLOv8n & Plain    & \textbf{0.944} & 0.893 & 0.930 & 0.403 & 0.477 \\
+YOLOv8n & Improved & 0.902 & \textbf{0.912} & \textbf{0.949} & \textbf{0.435} & \textbf{0.495} \\
+\midrule
+YOLOv8s & Plain    & \textbf{0.926} & 0.905 & 0.929 & \textbf{0.469} & \textbf{0.495} \\
+YOLOv8s & Improved & 0.918 & \textbf{0.912} & \textbf{0.935} & 0.467 & 0.494 \\
+\midrule
+YOLOv8m & Plain    & 0.909 & 0.868 & 0.915 & \textbf{0.489} & 0.481 \\
+YOLOv8m & Improved & \textbf{0.911} & \textbf{0.900} & \textbf{0.928} & 0.440 & \textbf{0.489} \\
+\midrule
+YOLOv8l & Plain    & \textbf{0.932} & 0.868 & \textbf{0.922} & \textbf{0.478} & 0.489 \\
+YOLOv8l & Improved & 0.912 & \textbf{0.875} & 0.913 & 0.465 & \textbf{0.491} \\
+\midrule
+YOLOv8x & Plain    & 0.921 & \textbf{0.887} & \textbf{0.924} & \textbf{0.485} & \textbf{0.491} \\
+YOLOv8x & Improved & \textbf{0.929} & 0.868 & 0.917 & 0.408 & 0.471 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+
+The clearest improvement is obtained by YOLOv8n. Compared with the plain YOLOv8n baseline, the improved YOLOv8n increases Recall from 0.893 to 0.912, mAP50 from 0.930 to 0.949, mAP75 from 0.403 to 0.435, and mAP50--95 from 0.477 to 0.495. Although Precision decreases from 0.944 to 0.902, the higher Recall is valuable for hive monitoring because missed hornet detections may delay warning and response. This result indicates that the improved design is most useful for the lightweight model, where additional small-object-oriented modifications can compensate for limited model capacity.
+
+For larger models, the results are more mixed. YOLOv8s and YOLOv8m show moderate improvements in Recall and mAP50, but not all localization metrics improve. YOLOv8l and YOLOv8x do not consistently benefit from the proposed modifications; in particular, improved YOLOv8x increases Precision but decreases Recall and mAP. These results suggest that larger YOLOv8 models already have stronger feature representation on HornetHive-2K, so the proposed changes provide the most practical benefit for the compact YOLOv8n detector.
+
+
+
+Table~\ref{tab:model_size_speed} further shows that the improved models are consistently smaller than their plain counterparts. The file size of YOLOv8n is reduced from 5.95~MB to 3.10~MB, and the number of parameters decreases from 3.01 million to 1.46 million. Similar reductions are observed for the other model scales: the improved YOLOv8s, YOLOv8m, YOLOv8l, and YOLOv8x models reduce parameter counts by approximately 53.2\%, 38.6\%, 17.5\%, and 17.8\%, respectively. This indicates that the proposed architecture is more compact and can reduce memory and storage requirements, which is important when the detector is deployed on low-cost devices near beehives.
+
+However, the smaller model size does not directly translate into faster inference in the reported environment. The improved variants require longer total inference time than the corresponding plain YOLOv8 models, especially for the larger scales. For example, improved YOLOv8n increases total inference time from 230.00~ms to 370.97~ms, while improved YOLOv8x increases from 3634.65~ms to 4638.95~ms. Most of this difference comes from the inference-only stage, whereas preprocessing and postprocessing times remain relatively small. Therefore, the improved design should be interpreted as a compactness-and-recall-oriented modification rather than a pure speed optimization.
+
+Considering both accuracy and model size, YOLOv8n is the most balanced choice in this benchmark. It achieves the clearest improvement in Recall and mAP while also using the smallest file size and parameter count among all tested models. Although the plain YOLOv8n is faster, the improved YOLOv8n provides better missed-detection reduction, which is more important for early hornet-attack warning. In contrast, the larger improved models reduce storage size but do not consistently improve accuracy and also increase inference time, making them less attractive for practical hive-monitoring deployment.
+
+\begin{table}[!ht]
+\centering
+\caption{Model size, parameter count, and inference-time comparison between plain YOLOv8 models and the proposed improved models across different scales.}
+\label{tab:model_size_speed}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Model size} & \textbf{Version} & \textbf{File size (MB)} & \textbf{Parameters} & \textbf{Total inference (ms)} & \textbf{Inference only (ms)} & \textbf{Postprocess (ms)} \\
+\midrule
+YOLOv8n & Plain    & 5.95   & 3,011,043  & 230.00  & 222.66  & 7.30 \\
+YOLOv8n & Improved & 3.10   & 1,463,779  & 370.97  & 362.21  & 8.74 \\
+\midrule
+YOLOv8s & Plain    & 21.47  & 11,135,987 & 628.76  & 616.88  & 11.85 \\
+YOLOv8s & Improved & 10.25  & 5,210,611  & 789.26  & 778.88  & 10.37 \\
+\midrule
+YOLOv8m & Plain    & 49.62  & 25,856,899 & 1440.79 & 1431.60 & 9.17 \\
+YOLOv8m & Improved & 30.69  & 15,885,955 & 1799.34 & 1790.53 & 8.78 \\
+\midrule
+YOLOv8l & Plain    & 83.58  & 43,630,611 & 2632.11 & 2624.50 & 7.56 \\
+YOLOv8l & Improved & 69.12  & 35,996,691 & 3245.32 & 3236.18 & 9.10 \\
+\midrule
+YOLOv8x & Plain    & 130.38 & 68,153,571 & 3634.65 & 3624.25 & 10.37 \\
+YOLOv8x & Improved & 107.27 & 55,999,779 & 4638.95 & 4626.84 & 12.07 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\FloatBarrier
+
+\hypertarget{iv.2.-confidence-threshold-analysis}{%
+\subsection{IV.2. Confidence-Threshold Analysis}\label{iv.2.-confidence-threshold-analysis}}
+
+The precision--recall and F1-confidence curves provide a complementary analysis of the selected lightweight YOLOv8n detectors. The precision--recall curve describes the trade-off between detecting as many hornets as possible and suppressing false detections, which is important for recall-oriented hive monitoring. The F1-confidence curve summarizes the balance between Precision and Recall under different confidence thresholds and can therefore support threshold selection during practical deployment. Fig.~\ref{fig:detection_curves_placeholder} reports these curves for both the plain and improved YOLOv8n models to show how the proposed modification affects the operating behavior of the detector, not only its final benchmark scores.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.165\textheight,keepaspectratio]{Ảnh/media/Plain_n_BoxPR_curve.png}
+\caption{Plain PR}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.165\textheight,keepaspectratio]{Ảnh/media/Improved_n_BoxPR_curve.png}
+\caption{Improved PR}
+\end{subfigure}
+
+\vspace{0.1em}
+
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.165\textheight,keepaspectratio]{Ảnh/media/Plain_n_BoxF1_curve.png}
+\caption{Plain F1}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.165\textheight,keepaspectratio]{Ảnh/media/Improved_n_BoxF1_curve.png}
+\caption{Improved F1}
+\end{subfigure}
+\caption{Precision--recall and F1-confidence curves of the plain and improved YOLOv8n detectors. These curves compare the operating behavior of the two lightweight models across recall levels and confidence thresholds.}
+\label{fig:detection_curves_placeholder}
+\end{figure}
+\FloatBarrier
+
+\hypertarget{iv.3.-qualitative-results-and-discussion}{%
+\subsection{IV.3. Qualitative Results and Discussion}\label{iv.3.-qualitative-results-and-discussion}}
+
+Qualitative detection results provide additional insight into how the detector performs in practical hive-monitoring scenes. As discussed in Section~III.1, the dataset includes small targets, motion blur, occlusion, and cluttered backgrounds. Representative prediction examples are therefore included to show both successful detections and remaining difficult cases. Successful examples demonstrate that the detector can localize hornets around hive entrances under natural imaging conditions, while challenging examples show cases where small scale, blur, or background similarity may still reduce detection reliability.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.29\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{Ảnh/media/success.png}
+\caption{Successful detection}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.29\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{Ảnh/media/dense.png}
+\caption{Dense hive scene}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.29\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{Ảnh/media/failed.png}
+\caption{Challenging case}
+\end{subfigure}
+\caption{Representative qualitative detection results under real hive-monitoring conditions. The examples include successful detections and challenging scenes involving small, blurred, or partially occluded hornets. Red bounding boxes indicate ground-truth annotations, while green bounding boxes indicate model predictions.}
+\label{fig:qualitative_detection_placeholder}
+\end{figure}
+\FloatBarrier
+
+Fig.~\ref{fig:qualitative_detection_placeholder} further illustrates the practical behavior of the detector. In the successful case, the model is still able to predict a very small hornet instance, showing that the trained detector can preserve useful target information even when the hornet occupies only a limited image area. In the dense hive scene, the detector must distinguish hornets from many visually similar honey bees and background structures, which makes localization more difficult. The challenging case shows a clear failure mode: although the red ground-truth bounding box marks the hornet, no corresponding green prediction is produced by the model. This indicates that extremely small scale, motion blur, occlusion, or low contrast can still cause missed detections, which is particularly important for early-warning applications because missing a hornet may delay the response of the monitoring system.
+
+From an application perspective, these qualitative outputs can be interpreted as a simple case study for hive monitoring. When a green prediction box is produced with sufficient confidence, the system output can be converted into an alert signal for the beekeeper, together with the predicted hornet location in the image. This output is useful because it provides visual evidence of the attack area rather than only reporting a binary alarm. In contrast, the failed case demonstrates the main operational risk of the system: if the model does not produce a prediction for a real hornet, no alert would be triggered. Therefore, the practical value of the improved lightweight detector lies mainly in reducing missed detections for small hornets, while future deployment should still consider temporal confirmation across consecutive frames to reduce both missed alarms and false alarms.
+
+Overall, the benchmark and qualitative analyses support the main objective of constructing a real-world hornet detection dataset and providing a YOLOv8-based benchmark for honey bee hive monitoring. The proposed improvement does not uniformly increase performance across all YOLOv8 model scales, but it provides the clearest benefit for YOLOv8n by improving Recall and mAP. This finding is practically meaningful because a compact detector with higher recall is suitable for early-warning systems, where missing hornets is more harmful than occasional false alarms.
+
+\begin{center}
+\LARGE\textbf{V. Conclusion}
+\end{center}
+
+
+
+A deep learning-based solution is presented to address a critical problem
+faced by beekeepers, namely the timely detection of hornet attacks on honey bee
+hives. To this end, HornetHive-2K was constructed as a real-world dataset containing 1,954 images
+captured at beekeeping farms, in which hornets attacking honey bee hives were
+carefully annotated. Based on HornetHive-2K, YOLOv8-based object detection models were trained and evaluated to automatically recognize and localize hornets in complex outdoor environments.
+
+Experimental results show that the proposed improvements are most effective for the lightweight YOLOv8n model. Compared with the plain YOLOv8n baseline, the improved YOLOv8n increases Recall from 0.893 to 0.912 and mAP50 from 0.930 to 0.949. These results suggest that the proposed approach is particularly useful for compact, recall-oriented hornet detection, which is important for early warning systems deployed in resource-constrained beekeeping environments.
+
+Despite these promising results, the proposed method still encounters certain
+limitations when operating under extremely challenging conditions, such as
+severe motion blur and heavy occlusion caused by surrounding objects or nearby
+honey bees. These challenges are commonly observed in fast-moving object
+detection tasks and remain open research problems in real-world environments
+\cite{ref30,ref31}.
+
+In future work, the dataset should be further expanded and enhanced with more
+diverse and difficult samples to improve model generalization. In addition,
+temporal feature modeling and multi-object handling strategies may be explored
+to better address dense attack scenarios involving multiple hornets
+simultaneously \cite{ref8}. Furthermore, lightweight optimization techniques
+will be investigated to enable efficient deployment on low-power and edge
+devices for practical on-site monitoring in beekeeping farms \cite{ref16,ref23}. In addition, the proposed system can potentially be integrated with
+low-cost embedded vision hardware such as ESP32-CAM to enable on-site,
+real-time monitoring in beekeeping farms \cite{ref17}.
+
+
+\begin{center}
+\LARGE\textbf{Data Availability}
+\end{center}
+
+HornetHive-2K is publicly available at: \url{https://github.com/no1ceboy/HornetHive-2K}. The released dataset includes the video-independent training, validation, and test image folders, YOLO-format label files, split metadata, and the dataset configuration file used in this study. The dataset is released under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.
+
+
+\clearpage
+
+\hypertarget{vi-references}{%
+\begin{center}
+\LARGE\textbf{VI. References}
+\end{center}
+}
+
+\renewcommand{\refname}{}
+\begin{thebibliography}{99}
+
+\bibitem{ref1}
+THANH LONG, ``Ong mật Mỹ thất thủ khi bị ong bắp cày Châu Á xâm lược, nhà khoa học của họ đã đến Ba Vì chỉ để xem ong mật Việt Nam phòng thủ tổ thế nào,'' Nov. 17, 2021. [Online]. Available: https://soha.vn/ong-mat-my-that-thu-khi-bi-ong-bap-cay-chau-a-xam-luoc-nha-khoa-hoc-cua-ho-da-den-ba-vi-chi-de-xem-ong-mat-viet-nam-phong-thu-to-the-nao-2021111709344503.htm
+
+\bibitem{ref2}
+F.~Requier, Q.~Rome, G.~Chiron, \emph{et al.}, ``Predation of the invasive Asian hornet affects foraging activity and survival probability of honey bees in Western Europe,'' \emph{J. Pest Sci.}, vol.~92, pp.~567--578, 2019.
+
+\bibitem{ref3}
+D.~S.~Trigueros, L.~Meng, and M.~Hartnett, ``Face recognition: From traditional to deep learning methods,'' arXiv:1811.00116, 2018.
+
+\bibitem{ref4}
+Z.~Zou \emph{et al.}, ``Object detection in 20 years: A survey,'' \emph{Proc. IEEE}, vol.~111, no.~3, pp.~257--276, 2023.
+
+\bibitem{ref5}
+H.~Alqaysi \emph{et al.}, ``A temporal boosted YOLO-based model for birds detection around wind farms,'' \emph{J. Imaging}, vol.~7, no.~11, p.~227, 2021.
+
+\bibitem{ref6}
+W.~Wu \emph{et al.}, ``Application of local fully convolutional neural network combined with YOLOv5 algorithm in small target detection of remote sensing image,'' \emph{PLOS One}, vol.~16, no.~10, e0259283, 2021.
+
+\bibitem{ref7}
+H.~Yi \emph{et al.}, ``Small object detection algorithm based on improved YOLOv12 for remote sensing,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens. (JSTARS)}, 2023.
+
+\bibitem{ref8}
+D.~Meimetis \emph{et al.}, ``Real-time multiple object tracking using deep learning methods,'' \emph{Neural Comput. Appl.}, vol.~35, no.~1, pp.~89--118, 2023.
+
+\bibitem{ref12}
+C.~Xu, J.~Wang, W.~Yang, H.~Yu, L.~Yu, and G.-S.~Xia,
+``Detecting tiny objects in aerial images: A normalized Wasserstein distance and a new benchmark,''
+\emph{ISPRS J. Photogramm. Remote Sens.},
+vol.~190, pp.~79--93, 2022.
+
+\bibitem{ref13}
+M.-T.~Pham \emph{et al.}, ``YOLO-Fine: One-stage detector of small objects under various backgrounds in remote sensing images,'' \emph{Remote Sens.}, vol.~12, no.~15, p.~2501, 2020.
+
+\bibitem{ref14}
+A.~Hiemann \emph{et al.}, ``Enhancement of speed and accuracy trade-off for sports ball detection in videos—finding fast moving, small objects in real time,'' \emph{Sensors}, vol.~21, no.~9, p.~3214, 2021.
+
+\bibitem{ref15}
+S.~Ryu \emph{et al.}, ``Honeybee in-out monitoring system by object recognition and tracking from real-time webcams,'' \emph{J. Apic.}, vol.~36, no.~4, pp.~273--280, 2021.
+
+\bibitem{ref16}
+S.~D.~A.~P.~Senadeera \emph{et al.}, ``Cost-effective and low power IoT-based paper supply monitoring system: An application modeling approach,'' \emph{J. Low Power Electron. Appl.}, vol.~11, no.~4, p.~46, 2021.
+
+\bibitem{ref17}
+Random Nerd Tutorials, ``ESP32-CAM AI-Thinker pinout guide: GPIOs usage explained.'' [Online]. Available: https://randomnerdtutorials.com/esp32-cam-ai-thinker-pinout/
+
+\bibitem{ref18}
+N.~Dalal and B.~Triggs, ``Histograms of oriented gradients for human detection,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2005, pp.~886--893.
+
+\bibitem{ref19}
+P.~Felzenszwalb, D.~McAllester, and D.~Ramanan, ``A discriminatively trained, multiscale, deformable part model,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2008, pp.~1--8.
+
+\bibitem{ref20}
+D.~I.~Krasnov, S.~N.~Yarishev, V.~A.~Ryzhova, and T.~S.~Djamiykov,
+``Improved YOLOv8 Network for Small Objects Detection,''
+in \emph{Proc. 33rd International Scientific Conference Electronics (ET)},
+2024, pp.~1--4, doi: 10.1109/ET63133.2024.10721517
+
+
+\bibitem{ref21}
+M.~Tan, R.~Pang, and Q.~V.~Le,
+``EfficientDet: Scalable and Efficient Object Detection,''
+in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+2020, pp.~10781--10790.
+
+
+\bibitem{ref23}
+S.~Woo, J.~Park, J.-Y.~Lee, and I.~S.~Kweon,
+``CBAM: Convolutional Block Attention Module,''
+in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)},
+2018, pp.~3--19.
+
+\bibitem{ref24}
+A. Bochkovskiy, C.-Y. Wang, and H.-Y. M. Liao,
+``YOLOv4: Optimal speed and accuracy of object detection,''
+arXiv preprint arXiv:2004.10934, 2020.
+
+\bibitem{ref25}
+C.-Y. Wang, A. Bochkovskiy, and H.-Y. M. Liao,
+``YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors,''
+arXiv preprint arXiv:2207.02696, 2022.
+
+\bibitem{ref26}
+G.~Jocher, J.~Qiu, and A.~Chaurasia,
+``Ultralytics YOLO,''
+computer software, version 8.0.0, Jan.~10, 2023. [Online]. Available: https://github.com/ultralytics/ultralytics
+
+\bibitem{ref27}
+Y. Liu \emph{et al.},
+``Feature pyramid networks for object detection,''
+\emph{IEEE Trans. Pattern Anal. Mach. Intell.},
+vol. 44, no. 3, pp. 1399--1413, 2022.
+
+\bibitem{ref28}
+X. Zhang \emph{et al.},
+``Small object detection via multi-scale feature fusion,''
+\emph{Pattern Recognition},
+vol. 109, p. 107543, 2021.
+
+\bibitem{ref29}
+J. Li \emph{et al.},
+``Attention-based feature enhancement for small object detection,''
+\emph{IEEE Access},
+vol. 8, pp. 184576--184588, 2020.
+
+\bibitem{ref30}
+Y. Chen \emph{et al.},
+``Motion-aware object detection in video,''
+in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)},
+2020, pp. 556--573.
+
+\bibitem{ref31}
+M.-H.~Zhu \emph{et al.},
+``Video object detection via space--time feature aggregation and result reuse,''
+\emph{IET Image Process.},
+vol.~18, no.~4, pp.~873--886, 2024.
+
+\bibitem{ref34}
+T.-Y. Lin \emph{et al.},
+``Microsoft COCO: Common objects in context,''
+in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)},
+2014, pp. 740--755.
+
+\bibitem{ref35}
+S. S. Kumar \emph{et al.},
+``Vision-based pest detection in smart agriculture using deep learning,''
+\emph{IEEE Access},
+vol. 8, pp. 129045--129054, 2020.
+
+\bibitem{ref36}
+Y.~Tong and H.~Wu,
+``Deep learning-based detection from the perspective of small or tiny objects: A survey,''
+\emph{Image Vis. Comput.}, vol.~123, p.~104471, 2022.
+
+\bibitem{ref37}
+H.~Feng, M.~Mu, S.~M. Kabir, X.~Zhang, Y.~Song, G.~Rajkumar, N.~Wang, and Y.~Liu,
+``A review and comparative analysis of deep learning-based object detection in remote sensing images,''
+\emph{Mathematical Biosciences and Engineering}, vol.~20, no.~6, pp.~10091--10134, 2023.
+
+\bibitem{ref38}
+Y.~Wen, K.~Zhang, Z.~Li, and Y.~Qiao,
+``Pest-YOLO: A model for large-scale multi-class dense and tiny pest detection and counting,''
+\emph{Frontiers in Plant Science}, vol.~13, p.~973985, 2022.
+
+\bibitem{ref39}
+J.~Zhang, C.~Li, and Y.~Yang,
+``Maize-YOLO: A new high-precision and real-time method for maize pest detection,''
+\emph{Insects}, vol.~14, no.~3, p.~278, 2023.
+
+\bibitem{ref40}
+Y.~Tian, G.~Yang, Z.~Wang, H.~Wang, E.~Li, and Z.~Liang,
+``Apple detection during different growth stages in orchards using the improved YOLO-V3 model,''
+\emph{Computers and Electronics in Agriculture}, vol.~157, pp.~417--426, 2019.
+
+\bibitem{ref41}
+S.~Bilik, T.~Zemcik, L.~Kratochvila, D.~Ricanek, M.~Richter, S.~Zambanini, and K.~Horak,
+``Machine learning and computer vision techniques in continuous beehive monitoring applications: A survey,''
+\emph{Computers and Electronics in Agriculture}, vol.~217, Art.~108560, 2024, doi: 10.1016/j.compag.2023.108560.
+
+\bibitem{ref42}
+S.~Kachole, S.~Krishnan, and G.~B. Rajan,
+``IntelliBeeHive: Automated honey bee pollen and varroa mite monitoring system,''
+in \emph{Proc. IEEE Applied Imagery Pattern Recognition Workshop (AIPR)}, 2020, pp.~1--7.
+
+\bibitem{ref43}
+W.~Li, T.~Zheng, Z.~Yang, M.~Li, C.~Sun, and X.~Yang,
+``Classification and detection of insects from field images using deep learning for smart pest management: A systematic review,''
+\emph{Ecological Informatics}, vol.~66, Art.~101460, 2021, doi: 10.1016/j.ecoinf.2021.101460.
+
+\bibitem{ref44}
+A.~C.~Teixeira, J.~Ribeiro, R.~Morais, J.~J.~Sousa, and A.~Cunha,
+``A systematic review on automatic insect detection using deep learning,''
+\emph{Agriculture}, vol.~13, no.~3, Art.~713, 2023, doi: 10.3390/agriculture13030713.
+
+\bibitem{ref45}
+Q.~Feng, X.~Xu, and Z.~Wang,
+``Deep learning-based small object detection: A survey,''
+\emph{Mathematical Biosciences and Engineering}, vol.~20, no.~4, pp.~6551--6590, 2023, doi: 10.3934/mbe.2023282.
+
+\bibitem{ref46}
+X.~Wang, A.~Wang, J.~Yi, Y.~Song, and A.~Chehri,
+``Small object detection based on deep learning for remote sensing: A comprehensive review,''
+\emph{Remote Sensing}, vol.~15, no.~13, Art.~3265, 2023, doi: 10.3390/rs15133265.
+
+\bibitem{ref47}
+M.~Yaseen,
+``What is YOLOv8: An in-depth exploration of the internal features of the next-generation object detector,''
+arXiv:2408.15857, 2024.
+
+\bibitem{ref48}
+K.~Bjerge, J.~Alison, M.~Dyrmann, C.~E.~Frigaard, H.~M.~R.~Mann, and T.~T.~Høye,
+``Accurate detection and identification of insects from camera trap images with deep learning,''
+\emph{PLOS Sustainability and Transformation}, vol.~2, no.~3, Art.~e0000051, 2023, doi: 10.1371/journal.pstr.0000051.
+
+\bibitem{ref49}
+A.~Nasir, I.~Ullah, and M.~H.~Yousaf,
+``AI in apiculture: A novel framework for recognition of invasive insects under unconstrained flying conditions for smart beehives,''
+\emph{Engineering Applications of Artificial Intelligence}, vol.~119, Art.~105784, 2023, doi: 10.1016/j.engappai.2022.105784.
+
+\end{thebibliography}
+\end{document}

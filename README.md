@@ -1,31 +1,42 @@
 # HornetHive-2K
 
-This repository contains HornetHive-2K, a YOLO-format object detection dataset for real-world hornet detection near honey bee hives.
+HornetHive-2K is a YOLO-format object detection dataset for real-world hornet detection near honey bee hives. The dataset contains ordinary RGB hive-monitoring images with small moving hornets, motion blur, occlusion, and cluttered natural backgrounds.
 
 ## Dataset Structure
 
 ```text
 .
-├── mydataset.yaml
-├── train/
-│   ├── images/
-│   └── labels/
-├── val/
-│   ├── images/
-│   └── labels/
-└── test/
-    ├── images/
-    └── labels/
+|-- mydataset.yaml
+|-- split_summary.csv
+|-- split_manifest.csv
+|-- train/
+|   |-- images/
+|   `-- labels/
+|-- val/
+|   |-- images/
+|   `-- labels/
+`-- test/
+    |-- images/
+    `-- labels/
+```
+
+## Split Strategy
+
+The dataset uses a video-independent split. Frames were first grouped manually by source video/background segment, and each complete group was assigned to only one of train, validation, or test. The files remain in flat YOLO folders for training-script compatibility, but filenames include the group identifier, for example:
+
+```text
+video_010_frame1870.jpg
+video_010_frame1870.txt
 ```
 
 ## Summary
 
-| Split | Images | Labels |
-| --- | ---: | ---: |
-| train | 1,407 | 1,407 |
-| val | 356 | 356 |
-| test | 191 | 191 |
-| total | 1,954 | 1,954 |
+| Split | Video groups | Images | Labels | Hornet instances | Image ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| train | 16 | 1,560 | 1,560 | 2,463 | 79.8% |
+| val | 3 | 201 | 201 | 435 | 10.3% |
+| test | 5 | 193 | 193 | 334 | 9.9% |
+| total | 24 | 1,954 | 1,954 | 3,232 | 100.0% |
 
 ## Annotation Format
 
@@ -44,8 +55,6 @@ All coordinates are normalized to the image width and height. The dataset has on
 ## Usage
 
 Use `mydataset.yaml` as the dataset configuration file for YOLO training or evaluation.
-
-Example:
 
 ```bash
 yolo detect train data=mydataset.yaml model=yolov8n.pt
